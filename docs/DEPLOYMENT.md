@@ -43,13 +43,26 @@
 ## 3. Environment Variables (`.env.example`)
 
 - `TM_HOST` (default `127.0.0.1`): Keep bound to loopback for local-only security.
-- `TM_PORT` (default `8000`): Local TCP port.
+- `TM_PORT` / `PORT` (default `8000`): TCP port (`TM_PORT` takes precedence over platform-injected `PORT`).
 - `TM_CORS_ORIGINS`: Comma-separated list of permitted browser origins (defaults to localhost/127.0.0.1 ports 8000 and 5173).
 - `TM_MODELS_DIR`: Override path to model bundle directory (defaults to `models/pilot_v2`).
 - `TM_LOG_LEVEL`: Logging level (`INFO`, `WARNING`, `ERROR`).
 - `TM_NO_BROWSER=1`: Optional flag for headless/automated runs of `start_server.bat`.
 
-## 4. Recovery Procedure
+## 4. Container & PaaS Deployment
+
+- **Python PaaS (Render / Railway / Heroku / Fly.io)**:
+  - Install dependencies from root `requirements.txt` (`pip install -r requirements.txt`), which includes FastAPI/Uvicorn and pinned production ML runtime dependencies (`scikit-learn==1.7.1`, `pandas==3.0.4`, `joblib==1.5.1`, `numpy==2.5.4`).
+  - Start command (`Procfile`): `uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}`.
+  - Pre-built static assets in `frontend/dist/` are served directly by FastAPI on `/`.
+  - If hosting the frontend on a separate origin, set `TM_CORS_ORIGINS` to that origin.
+- **Docker**:
+  ```bash
+  docker build -t turing-machine-app .
+  docker run -p 8000:8000 turing-machine-app
+  ```
+
+## 5. Recovery Procedure
 
 - If ML artifacts under `models/pilot_v2/` are missing or corrupted, regenerate/retrain deterministically from the repository root:
   ```powershell

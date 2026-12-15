@@ -21,7 +21,7 @@ APP_DESCRIPTION: str = "Deterministic Turing Machine Simulation Engine & Bounded
 APP_VERSION: str = "1.0.0"
 
 DEFAULT_HOST: str = os.environ.get("TM_HOST", "127.0.0.1")
-DEFAULT_PORT: int = int(os.environ.get("TM_PORT", "8000"))
+DEFAULT_PORT: int = int(os.environ.get("TM_PORT") or os.environ.get("PORT") or "8000")
 LOG_LEVEL: str = os.environ.get("TM_LOG_LEVEL", "INFO").upper()
 
 # Strict 256 KiB payload ceiling enforced before JSON deserialization

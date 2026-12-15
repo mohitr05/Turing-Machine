@@ -3,7 +3,7 @@
 
 > **Document Status:** AUTHORITATIVE PRE-HANDOVER AUDIT & GAP RECTIFICATION REPORT  
 > **Target Date:** 10 November 2026  
-> **Environment:** Local Filesystem (`c:\Users\yashr\OneDrive\Desktop\TOC - Exp 6\`)  
+> **Environment:** Local Filesystem (`<workspace-root>`)  
 > **Governing Plans:** `PROJECT_PLAN (3).md` & `DATA_AND_ML_PLAN.md`  
 > **Git/Remote Restrictions:** Strictly local-only. Zero Git / GitHub operations performed.
 

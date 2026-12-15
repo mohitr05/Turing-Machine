@@ -387,8 +387,13 @@ npm run build
 │   ├── final/                   # Earlier synthetic-dataset baseline models
 │   └── pilot/                   # Initial pilot baseline models
 ├── report/                      # Accuracy metrics, confusion matrices & figures
+├── .dockerignore                # Excludes caches, dev artifacts & local data from Docker image
 ├── .env.example                 # Optional localhost environment variable template
+├── Dockerfile                   # Multi-stage production container (Node build + Python 3.13 slim)
+├── LICENSE                      # MIT License
+├── Procfile                     # PaaS web process entrypoint (uvicorn)
 ├── pytest.ini                   # Pytest configuration
+├── requirements.txt             # Full-stack production runtime dependencies (API + ML)
 ├── run.bat                      # Windows launcher wrapper
 ├── run.ps1                      # PowerShell launcher with dependency & port checks
 ├── start_server.bat             # Hardened one-click single-instance server launcher
