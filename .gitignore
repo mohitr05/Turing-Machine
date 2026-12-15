@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+frontend/node_modules/
+frontend/.vite/
+*.tsbuildinfo
+.env
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
