@@ -9,6 +9,8 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An academic-grade, interactive **Deterministic Turing Machine (DTM) Simulator** and **Machine Learning Bounded-Halting Predictor**. Built for Theory of Computation (TOC) pedagogy, algorithmic research, and formal automata visualization.
+[Open the live simulator](https://turing-machine-simulator-bz2q.onrender.com/)
+
 
 ---
 
